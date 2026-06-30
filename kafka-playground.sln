@@ -1,0 +1,18 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kafka.Consumer", "Kafka.Consumer\Kafka.Consumer.csproj", "{20FCF68F-0374-42FB-8063-1F483989B85F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{2B4E8821-608D-459A-AFDE-EF2A3209B1E8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{20FCF68F-0374-42FB-8063-1F483989B85F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20FCF68F-0374-42FB-8063-1F483989B85F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20FCF68F-0374-42FB-8063-1F483989B85F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20FCF68F-0374-42FB-8063-1F483989B85F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

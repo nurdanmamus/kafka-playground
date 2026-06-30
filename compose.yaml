@@ -1,0 +1,71 @@
+services:
+  kafka:
+    image: apache/kafka:3.7.0
+    ports:
+      - "9094:9094"
+    volumes:
+      - "kafka_data:/var/lib/kafka/data"
+    environment:
+      # KRaft
+      KAFKA_NODE_ID: 0
+      KAFKA_PROCESS_ROLES: controller,broker
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 0@kafka:9093
+      # Listeners
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      # Tek broker için zorunlu (varsayılan 3, tek node'da patlar)
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+  kafka-ui:
+    container_name: kafka-ui
+    image: provectuslabs/kafka-ui:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kafka
+    environment:
+      DYNAMIC_CONFIG_ENABLED: "true"
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+
+  kafka.consumer:
+    image: kafka.consumer
+    build:
+      context: .
+      dockerfile: Kafka.Consumer/Dockerfile
+    depends_on:
+      - kafka
+
+  kafka.producer:
+    image: kafka.producer
+    build:
+      context: .
+      dockerfile: Kafka.Producer/Dockerfile
+    depends_on:
+      - kafka
+
+  order.api:
+    image: order.api
+    build:
+      context: .
+      dockerfile: Order.API/Dockerfile
+    depends_on:
+      - kafka
+
+  stock.api:
+    image: stock.api
+    build:
+      context: .
+      dockerfile: Stock.API/Dockerfile
+    depends_on:
+      - kafka
+
+volumes:
+  kafka_data:
